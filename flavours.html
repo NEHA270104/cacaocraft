@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CacaoCraft — Flavours</title>
+
+  <!-- Font Awesome (icons for navbar) -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ===== Theme: Brown & White ===== */
+    :root{
+      --brown:#4b2e2e;
+      --brown-2:#6b3f35;
+      --brown-3:#2e1b1b;
+      --white:#ffffff;
+      --muted:#f0e6e6;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--brown);
+      color:var(--white);
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:#fff}
+
+    /* ===== Utilities ===== */
+    .container{max-width:1180px;margin:0 auto;padding:20px}
+    .grid{display:grid;gap:18px}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#fff;color:var(--brown-3);
+      padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:800;
+    }
+
+    /* ===== Header ===== */
+    .site-header{
+      position:sticky;top:0;z-index:10;
+      background:linear-gradient(180deg,var(--brown-2),var(--brown));
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .header-flex{display:flex;align-items:center;gap:16px}
+    .brand{font-weight:900;letter-spacing:.5px;color:#fff;font-size:22px}
+    .primary-nav{display:flex;gap:14px;margin-left:auto}
+    .primary-nav a{padding:8px 12px;border-radius:10px;font-weight:700}
+    .primary-nav a:hover,.primary-nav a.active{background:rgba(255,255,255,.12)}
+
+    /* ===== Hero ===== */
+    .hero{
+      background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .hero h1{margin:0 0 8px;font-size:clamp(26px,4vw,36px)}
+    .lead{margin:0 0 12px;color:var(--muted);max-width:72ch}
+
+    /* ===== Flavours grid (2 per row) ===== */
+    .flavours-grid-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width:860px){.flavours-grid-2{grid-template-columns:1fr}}
+
+    .flavour-card{
+      display:grid;grid-template-columns:240px 1fr;gap:14px;align-items:stretch;
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    }
+    @media (max-width:860px){ .flavour-card{grid-template-columns:1fr} }
+    .flavour-img{
+      width:100%;height:100%;object-fit:cover;background:#1b1313;min-height:220px;
+    }
+    .flavour-body{padding:14px;display:grid;gap:8px}
+    .flavour-body h3{margin:0}
+    .flavour-body p{margin:0;color:#f3e3e1}
+
+    /* ===== Footer ===== */
+    .site-footer{
+      margin-top:30px;background:linear-gradient(180deg,var(--brown-2),var(--brown));
+      border-top:1px solid rgba(255,255,255,.15);
+    }
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 2fr;gap:18px}
+    .footer-grid a{display:block;color:#fff;padding:4px 0}
+    .footer-grid a:hover{opacity:.85}
+    .newsletter{display:flex;gap:8px;margin-top:6px}
+    .newsletter input{
+      flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.1);color:#fff;
+    }
+    .foot-bottom{text-align:center;color:#f1dedb;border-top:1px solid rgba(255,255,255,.12);padding:12px}
+    @media (max-width:980px){.footer-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-flex">
+      <a class="brand" href="index.html"><i class="fa-solid fa-cube"></i> CacaoCraft</a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a class="active" href="#"><i class="fa-solid fa-cookie-bite"></i> Flavours</a>
+        <a href="./contactus.html"><i class="fa-solid fa-right-to-bracket"></i> Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE INTRO ===== -->
+  <section class="hero">
+    <div class="container">
+      <h1>Explore Our Flavours</h1>
+      <p class="lead">From deep bittersweet dark to silky caramelized white, discover eight handcrafted flavour profiles—each made in small batches with real ingredients.</p>
+    </div>
+  </section>
+
+  <!-- ===== FLAVOURS GRID (2 per row) ===== -->
+  <main class="container">
+    <div id="flavourGrid" class="grid flavours-grid-2">
+      <!-- Cards injected by JS -->
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3><i class="fa-solid fa-cube"></i> CacaoCraft</h3>
+        <p>Premium homemade chocolates crafted with single-origin cocoa and real ingredients.</p>
+      </div>
+      <nav aria-label="Company">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Contact</a>
+      </nav>
+      <nav aria-label="Help">
+        <h4>Help</h4>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">FAQ</a>
+        <a href="#">Track Order</a>
+      </nav>
+      <nav aria-label="Policies">
+        <h4>Policies</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Payments</a>
+        <a href="#">Accessibility</a>
+      </nav>
+      <div>
+        <h4>Newsletter</h4>
+        <form class="newsletter" onsubmit="event.preventDefault(); alert('Subscribed! (demo)')">
+          <input type="email" placeholder="Your email" aria-label="Email" required />
+          <button class="btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div class="social" aria-label="Social links" style="margin-top:8px; display:flex; gap:10px;">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-bottom">© <span id="year"></span> CacaoCraft. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ---- 8 Flavours (2 per row) ----
+    // You can replace images with your own any time.
+    const FLAVOURS = [
+      {
+        name: "Bittersweet",
+        desc: "Deep 70–85% cocoa. Rich espresso notes, subtle fruit undertones, clean lingering finish.",
+        img: "./bittersweet.jpeg"
+      },
+      {
+        name: "Caramelized White",
+        desc: "Slow-cooked white chocolate with toffee-like notes, creamy texture, and golden hue.",
+        img: "./caramelizedwhite.jpeg"
+      },
+      {
+        name: "Ruby",
+        desc: "Naturally pink with bright berry notes and a smooth, tangy-sweet profile.",
+        img: "./ruby.jpeg"
+      },
+      {
+        name: "Mint",
+        desc: "Refreshing cool mint balanced with dark cocoa for a crisp, palate-cleansing bite.",
+        img: "./mint.jpeg"
+      },
+      {
+        name: "Coconut",
+        desc: "Toasted coconut flakes folded into creamy chocolate for tropical warmth and crunch.",
+        img: "./coconut.jpeg"
+      },
+      {
+        name: "Almond",
+        desc: "Roasted almonds add nutty crunch and a savoury counterpoint to smooth chocolate.",
+        img: "./almond.jpeg"
+      },
+      {
+        name: "Hazelnut",
+        desc: "Classic praline vibe—hazelnuts and cocoa in a naturally sweet, aromatic pairing.",
+        img: "./hazelnut.jpeg"
+      },
+      {
+        name: "Cashew",
+        desc: "Buttery cashews bring a soft crunch and creamy finish to milk or dark bases.",
+        img: "./cashew.jpeg"
+      }
+    ];
+
+    const $ = (q, ctx=document) => ctx.querySelector(q);
+
+    function renderFlavours(){
+      const grid = $("#flavourGrid");
+      grid.innerHTML = "";
+      FLAVOURS.forEach(f => {
+        const card = document.createElement("article");
+        card.className = "flavour-card";
+
+        const img = document.createElement("img");
+        img.className = "flavour-img";
+        img.src = f.img;
+        img.alt = `${f.name} chocolate`;
+
+        const body = document.createElement("div");
+        body.className = "flavour-body";
+        body.innerHTML = `<h3>${f.name}</h3><p>${f.desc}</p>`;
+
+        card.append(img, body);
+        grid.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", ()=>{
+      // footer year
+      const y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
+      renderFlavours();
+    });
+  </script>
+</body>
+</html>
